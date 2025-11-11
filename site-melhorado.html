@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Combo Master + Desenvolvimento Pessoal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #e0e0e0;
+            background: #0f0f0f;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* HEADER */
+        header {
+            background: #1a1a1a;
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(255, 140, 0, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid #ff8c00;
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ff8c00;
+        }
+
+        nav a {
+            color: #e0e0e0;
+            text-decoration: none;
+            margin-left: 30px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #ff8c00;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background: linear-gradient(135deg, #1a1a1a 0%, #252525 100%);
+            color: #fff;
+            padding: 100px 0;
+            text-align: center;
+            border-bottom: 3px solid #ff8c00;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+            animation: slideDown 0.8s ease-out;
+            color: #fff;
+        }
+
+        .hero .subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            animation: slideUp 0.8s ease-out 0.2s both;
+            color: #ff8c00;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 140, 0, 0.2);
+            border: 2px solid #ff8c00;
+            color: #ff8c00;
+            padding: 10px 20px;
+            border-radius: 30px;
+            margin-bottom: 30px;
+            font-weight: 600;
+            animation: slideUp 0.8s ease-out 0.4s both;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* CTA BUTTON */
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff8c00 0%, #ff6b00 100%);
+            color: #000;
+            padding: 18px 50px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 10px 30px rgba(255, 140, 0, 0.3);
+            animation: slideUp 0.8s ease-out 0.6s both;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 140, 0, 0.5);
+        }
+
+        .cta-button:active {
+            transform: translateY(-1px);
+        }
+
+        .price-info {
+            margin-top: 20px;
+            animation: slideUp 0.8s ease-out 0.8s both;
+            color: #fff;
+        }
+
+        .price-info .discount-price {
+            color: #ff8c00;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        /* MAIN CONTENT */
+        main {
+            padding: 60px 0;
+        }
+
+        /* PRODUCT SECTION */
+        .product-section {
+            background: #1a1a1a;
+            padding: 60px;
+            border-radius: 15px;
+            margin-bottom: 60px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.8s ease-out;
+            border-left: 5px solid #ff8c00;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .product-section h2 {
+            font-size: 2.5rem;
+            color: #ff8c00;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .product-section p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            text-align: justify;
+            color: #d0d0d0;
+        }
+
+        .product-highlight {
+            background: rgba(255, 140, 0, 0.05);
+            padding: 30px;
+            border-left: 4px solid #ff8c00;
+            margin: 30px 0;
+            border-radius: 8px;
+        }
+
+        .product-highlight h3 {
+            color: #ff8c00;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .product-highlight ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .product-highlight li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            color: #d0d0d0;
+        }
+
+        .product-highlight li:before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: #ff8c00;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* PRICE SECTION */
+        .price-section {
+            background: rgba(255, 140, 0, 0.1);
+            padding: 40px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 30px 0;
+            border: 2px solid #ff8c00;
+        }
+
+        .price-section h3 {
+            color: #ff8c00;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .price-display {
+            font-size: 3rem;
+            color: #ff8c00;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .price-display .currency {
+            font-size: 1.5rem;
+        }
+
+        /* SEPARATOR */
+        .separator {
+            text-align: center;
+            margin: 80px 0;
+            position: relative;
+        }
+
+        .separator h2 {
+            font-size: 2rem;
+            color: #ff8c00;
+            background: #0f0f0f;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .separator::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #ff8c00, transparent);
+            z-index: 0;
+        }
+
+        /* BENEFITS SECTION */
+        .benefits-section {
+            background: #1a1a1a;
+            padding: 60px;
+            border-radius: 15px;
+            margin-bottom: 60px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            border-left: 5px solid #ff8c00;
+        }
+
+        .benefits-section h2 {
+            font-size: 2.5rem;
+            color: #ff8c00;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .benefit-card {
+            text-align: center;
+            padding: 30px;
+            background: rgba(255, 140, 0, 0.05);
+            border-radius: 10px;
+            border: 2px solid #ff8c00;
+            transition: transform 0.3s;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .benefit-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .benefit-card h3 {
+            color: #ff8c00;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .benefit-card p {
+            color: #d0d0d0;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* FAQ SECTION */
+        .faq-section {
+            background: #1a1a1a;
+            padding: 60px;
+            border-radius: 15px;
+            margin-bottom: 60px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            border-left: 5px solid #ff8c00;
+        }
+
+        .faq-section h2 {
+            font-size: 2.5rem;
+            color: #ff8c00;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .faq-item {
+            margin-bottom: 20px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 20px;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-question {
+            font-weight: bold;
+            color: #ff8c00;
+            cursor: pointer;
+            font-size: 1.1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: color 0.3s;
+        }
+
+        .faq-question:hover {
+            color: #ff6b00;
+        }
+
+        .faq-answer {
+            color: #d0d0d0;
+            margin-top: 15px;
+            line-height: 1.7;
+            display: none;
+        }
+
+        .faq-answer.active {
+            display: block;
+        }
+
+        .faq-toggle {
+            font-size: 1.5rem;
+            transition: transform 0.3s;
+        }
+
+        .faq-toggle.active {
+            transform: rotate(180deg);
+        }
+
+        /* FOOTER */
+        footer {
+            background: #1a1a1a;
+            color: #e0e0e0;
+            text-align: center;
+            padding: 40px 0;
+            border-top: 2px solid #ff8c00;
+        }
+
+        footer p {
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        .footer-links {
+            margin-top: 20px;
+        }
+
+        .footer-links a {
+            color: #ff8c00;
+            text-decoration: none;
+            margin: 0 15px;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #ff6b00;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1rem;
+            }
+
+            .product-section,
+            .benefits-section,
+            .faq-section {
+                padding: 40px 20px;
+            }
+
+            .product-section h2,
+            .benefits-section h2,
+            .faq-section h2 {
+                font-size: 1.8rem;
+            }
+
+            nav a {
+                margin-left: 15px;
+                font-size: 0.9rem;
+            }
+
+            .cta-button {
+                padding: 15px 40px;
+                font-size: 1rem;
+            }
+
+            .price-display {
+                font-size: 2rem;
+            }
+        }
+
+        /* ANIMATION */
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 10px 30px rgba(255, 140, 0, 0.3);
+            }
+            50% {
+                box-shadow: 0 10px 50px rgba(255, 140, 0, 0.5);
+            }
+        }
+
+        .cta-button {
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="container">
+            <div class="logo">🎯 Transformação Total</div>
+            <nav>
+                <a href="#combo">Combo Master</a>
+                <a href="#desenvolvimento">Desenvolvimento</a>
+                <a href="#beneficios">Benefícios</a>
+                <a href="#faq">FAQ</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-badge">⚡ OFERTA ESPECIAL!</div>
+            <h1>Transforme Sua Vida Agora</h1>
+            <p class="subtitle">Com Nossos Produtos Exclusivos</p>
+            <p style="font-size: 1.1rem; margin-bottom: 40px; color: #d0d0d0;">Escolha entre nossos combos e comece sua jornada de transformação</p>
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <main class="container">
+        <!-- SUPER COMBO MASTER SECTION -->
+        <section id="combo" class="product-section">
+            <h2>👑 Super Combo Master</h2>
+            <p>
+                O <strong>Super Combo Master</strong> é a solução completa para quem deseja transformar sua vida em três pilares fundamentais: <strong>Saúde</strong>, <strong>Riqueza</strong> e <strong>Culinária</strong>. Com 4 e-books essenciais, você terá acesso a conhecimento prático e imediatamente aplicável.
+            </p>
+
+            <div class="product-highlight">
+                <h3>📚 O que você vai receber:</h3>
+                <ul>
+                    <li>Saúde e Bem-estar - Guia Completo para uma Vida Equilibrada</li>
+                    <li>Receitas Saudáveis - O Complemento Perfeito para Seu Guia de Saúde</li>
+                    <li>Culinária Gourmet - O Guia Completo para Transformar Sua Cozinha</li>
+                    <li>KiWiFi Marketing Digital - O Guia Completo para Afiliados</li>
+                </ul>
+            </div>
+
+            <p>
+                Cada e-book foi elaborado por especialistas em suas áreas, com conteúdo baseado em pesquisa e experiência prática. Você receberá ferramentas e estratégias que podem ser aplicadas imediatamente em sua rotina.
+            </p>
+
+            <div class="product-highlight">
+                <h3>✨ Principais Benefícios:</h3>
+                <ul>
+                    <li>Transformação completa em 3 pilares da vida</li>
+                    <li>Conteúdo prático e imediatamente aplicável</li>
+                    <li>Acesso imediato após a compra</li>
+                    <li>Suporte e materiais complementares</li>
+                    <li>Garantia de satisfação</li>
+                </ul>
+            </div>
+
+            <div class="price-section">
+                <h3>Investimento em Você</h3>
+                <div class="price-display"><span class="currency">R$</span> 17,90</div>
+                <a href="https://pay.kiwify.com.br/VMDvYAc" class="cta-button">
+                    COMPRAR SUPER COMBO MASTER
+                </a>
+            </div>
+        </section>
+
+        <!-- SEPARATOR -->
+        <div class="separator">
+            <h2>Também temos os nossos e-books de Desenvolvimento Pessoal completo na promoção</h2>
+        </div>
+
+        <!-- DESENVOLVIMENTO PESSOAL SECTION -->
+        <section id="desenvolvimento" class="product-section">
+            <h2>📈 E-books de Desenvolvimento Pessoal</h2>
+            <p>
+                Complemente sua jornada de transformação com nosso pacote exclusivo de <strong>Desenvolvimento Pessoal</strong>. Dois e-books completos que vão te ajudar a alcançar seu potencial máximo, desenvolvendo habilidades essenciais para o sucesso pessoal e profissional.
+            </p>
+
+            <div class="product-highlight">
+                <h3>📚 O Pacote Inclui:</h3>
+                <ul>
+                    <li>E-book 1: Desenvolvimento Pessoal - Fundamentos e Estratégias</li>
+                    <li>E-book 2: Desenvolvimento Pessoal Avançado - Técnicas Profissionais</li>
+                    <li>Autoconhecimento e Estabelecimento de Metas</li>
+                    <li>Desenvolvimento de Hábitos Positivos</li>
+                    <li>Produtividade e Inteligência Emocional</li>
+                    <li>Liderança Pessoal e Crescimento Contínuo</li>
+                </ul>
+            </div>
+
+            <p>
+                Estes e-books foram desenvolvidos para complementar qualquer jornada de transformação, oferecendo técnicas práticas e estratégias comprovadas para elevar seu desenvolvimento pessoal a um novo patamar.
+            </p>
+
+            <div class="product-highlight">
+                <h3>✨ Principais Benefícios:</h3>
+                <ul>
+                    <li>Desenvolvimento completo da personalidade</li>
+                    <li>Técnicas avançadas de produtividade</li>
+                    <li>Inteligência emocional aprimorada</li>
+                    <li>Liderança pessoal fortalecida</li>
+                    <li>Acesso imediato a 2 e-books completos</li>
+                </ul>
+            </div>
+
+            <div class="price-section">
+                <h3>Investimento em Seu Desenvolvimento</h3>
+                <div class="price-display"><span class="currency">R$</span> 15,90</div>
+                <p style="color: #d0d0d0; margin: 15px 0; font-size: 0.95rem;">Pacote com 2 e-books completos</p>
+                <a href="https://pay.kiwify.com.br/kcB6Tiv" class="cta-button">
+                    COMPRAR DESENVOLVIMENTO PESSOAL
+                </a>
+            </div>
+        </section>
+
+        <!-- BENEFITS SECTION -->
+        <section id="beneficios" class="benefits-section">
+            <h2>Por que escolher nossos produtos?</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">💡</div>
+                    <h3>Conhecimento Prático</h3>
+                    <p>Conteúdo aplicável no dia a dia, sem teorias complexas</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">⚡</div>
+                    <h3>Resultados Rápidos</h3>
+                    <p>Veja mudanças reais em poucas semanas</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">💰</div>
+                    <h3>Preço Acessível</h3>
+                    <p>Investimento mínimo para transformação máxima</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">⏱️</div>
+                    <h3>Acesso Imediato</h3>
+                    <p>Comece agora mesmo, sem esperas</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🎯</div>
+                    <h3>Garantia Total</h3>
+                    <p>Satisfação garantida ou seu dinheiro de volta</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">📱</div>
+                    <h3>Acesso em Qualquer Lugar</h3>
+                    <p>Leia em computador, tablet ou smartphone</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ SECTION -->
+        <section id="faq" class="faq-section">
+            <h2>Perguntas Frequentes</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Como funciona o acesso aos e-books?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Após realizar a compra, você receberá um e-mail com acesso imediato a todos os e-books. Você poderá fazer download dos arquivos PDF e acessá-los em qualquer dispositivo, a qualquer momento.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Qual é a garantia de satisfação?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Oferecemos garantia total de satisfação. Se não ficar satisfeito nos primeiros 7 dias, poderá solicitar reembolso integral, sem perguntas.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Posso comprar apenas um dos produtos?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Sim! Você pode comprar o Super Combo Master ou apenas o Desenvolvimento Pessoal. Cada um tem seu próprio link de compra e pode ser adquirido independentemente.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Os e-books são atualizados?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Sim! Todos os e-books recebem atualizações periódicas com novas informações e tendências. Você terá acesso a todas as versões atualizadas sem custo adicional.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Qual é o formato dos e-books?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Todos os e-books são fornecidos em formato PDF, compatível com qualquer dispositivo. Você pode ler offline e fazer download quantas vezes quiser.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Há suporte disponível após a compra?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Sim! Você terá acesso a suporte por e-mail. Qualquer dúvida sobre o conteúdo dos e-books, nossa equipe está pronta para ajudar.
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2025 Transformação Total. Todos os direitos reservados.</p>
+        <p>Plataforma de vendas: <strong>KiWiFi</strong></p>
+        <div class="footer-links">
+            <a href="#">Política de Privacidade</a>
+            <a href="#">Termos de Uso</a>
+            <a href="#">Contato</a>
+        </div>
+    </footer>
+
+    <script>
+        function toggleFAQ(element) {
+            const answer = element.nextElementSibling;
+            const toggle = element.querySelector('.faq-toggle');
+            
+            // Close all other FAQs
+            document.querySelectorAll('.faq-answer.active').forEach(item => {
+                if (item !== answer) {
+                    item.classList.remove('active');
+                    item.previousElementSibling.querySelector('.faq-toggle').classList.remove('active');
+                }
+            });
+            
+            // Toggle current FAQ
+            answer.classList.toggle('active');
+            toggle.classList.toggle('active');
+        }
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.benefit-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
+
